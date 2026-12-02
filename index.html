@@ -18,10 +18,48 @@
   .card{background:var(--panel);border:1px solid #26262f;border-radius:12px;padding:20px}
   .card h3{color:#fff;margin-bottom:6px}
   .card .n{font-size:1.7rem;font-weight:900;color:var(--gold)}
-  .cta{display:inline-block;background:var(--red);color:#fff;padding:14px 30px;border-radius:9px;text-decoration:none;font-weight:800;font-size:1.05rem;margin:8px 6px}
+  .cta{display:inline-block;background:var(--red);color:#fff;padding:14px 30px;border-radius:9px;text-decoration:none;font-weight:800;font-size:1.05rem;margin:8px 6px;border:none;cursor:pointer;font-family:inherit;line-height:1.3}
   .cta.alt{background:transparent;border:2px solid var(--gold);color:var(--gold)}
   footer{color:var(--mut);text-align:center;padding:30px 16px 40px;font-size:.9rem}
   .fine{font-size:.82rem;color:var(--mut);max-width:640px;margin:14px auto 0}
+  .waitlist{max-width:440px;margin:8px auto 0;background:var(--panel);border:1px solid #26262f;border-radius:12px;padding:24px 20px;text-align:left}
+  .waitlist h2{text-align:center;font-size:1.15rem;margin-bottom:18px;color:#fff}
+  .waitlist label{display:block;font-size:.88rem;font-weight:700;margin:0 0 6px;color:var(--ink)}
+  .waitlist .opt{font-weight:400;color:var(--mut)}
+  .waitlist input[type="text"],
+  .waitlist input[type="email"],
+  .waitlist select{
+    width:100%;
+    background:#101016;
+    border:1px solid #32323c;
+    color:var(--ink);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:1rem;
+    margin-bottom:14px;
+    font-family:inherit;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .waitlist select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) calc(50% - 3px),calc(100% - 12px) calc(50% - 3px);
+    background-size:6px 6px,6px 6px;
+    background-repeat:no-repeat;
+    padding-right:36px;
+  }
+  .waitlist input:focus,
+  .waitlist select:focus{outline:none;border-color:var(--gold)}
+  .waitlist input::placeholder{color:#6f6f7a}
+  .waitlist .cta{display:block;width:100%;margin:6px 0 0;text-align:center}
+  .honey{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+  .email-alt{font-size:.85rem;color:var(--mut);margin-top:14px}
+  .email-alt a{color:var(--gold)}
+  @media (max-width:480px){
+    .logo .big{font-size:2.4rem}
+    .wrap{padding:36px 16px 16px}
+    .waitlist{padding:20px 16px}
+  }
 </style>
 </head>
 <body>
@@ -35,7 +73,31 @@
     <div class="card"><div class="n">$20 → $200</div><h3>Earn your price</h3><p>Every creator starts at $20/month and unlocks higher sub prices as they grow — up to $200 — with a physical plaque shipped for every rung, and the platinum-and-gold Crown for the legends.</p></div>
   </div>
 
-  <a class="cta" href="mailto:jakethewindowwasher@gmail.com?subject=Mr.%20Frisky%20Flicks%20—%20Founding%20100%20waitlist">Join the Founding 100 waitlist</a>
+  <form class="waitlist" action="https://formsubmit.co/jakethewindowwasher@gmail.com" method="POST">
+    <h2>Join the Founding 100 waitlist</h2>
+    <input type="hidden" name="_subject" value="Mr. Frisky Flicks — Founding 100 waitlist">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://jakezak1288-cpu.github.io/mrfriskyflicks/thanks.html">
+    <input type="hidden" name="_captcha" value="false">
+    <label class="honey" aria-hidden="true">Leave blank
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+    </label>
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required autocomplete="name">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required autocomplete="email">
+    <label for="role">I am a</label>
+    <select id="role" name="I am a" required>
+      <option value="" disabled selected>Select one</option>
+      <option value="creator">Creator</option>
+      <option value="fan">Fan</option>
+    </select>
+    <label for="social">Social handle or link <span class="opt">(optional)</span></label>
+    <input type="text" id="social" name="social" autocomplete="username" placeholder="@handle or profile URL">
+    <button type="submit" class="cta">Join the Founding 100 waitlist</button>
+  </form>
+  <p class="email-alt">or <a href="mailto:jakethewindowwasher@gmail.com?subject=Mr.%20Frisky%20Flicks%20—%20Founding%20100%20waitlist">email us</a></p>
+
   <p class="fine">Launching soon. The first 100 verified creators lock the 99% rate and the never-reissued Founding 100 plaque. 18+ only. Creators are ID-verified; every performer is a consenting adult. Processing fees pass through at checkout at cost — the split you see is the split you get, and it never changes retroactively. Ever.</p>
 </div>
 <footer>Mr. Frisky Flicks · An adults-only platform in the works · 18+</footer>
